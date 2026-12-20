@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Hiba Mahdaoui</title>
+<meta name="claude:search" content="Bilingual (French/English) personal portfolio website of a first-year computer engineering student. Sections for about, skills, three software projects, education and contact. Clean blue and ink design with light and dark themes and a language toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned editorial column, big name, numbered project rows like an engineering logbook. */
+:root{--bg:#f3f5fa;--surface:#ffffff;--ink:#0e1a2e;--muted:#55627a;--line:#d8deea;--accent:#2a56f0;--accent-ink:#ffffff;--mint:#0f9d77;
+--display:'Sora',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1322;--surface:#121c31;--ink:#e8edf8;--muted:#98a5bf;--line:#243251;--accent:#6f93ff;--accent-ink:#0b1322;--mint:#3ed1a5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1322;--surface:#121c31;--ink:#e8edf8;--muted:#98a5bf;--line:#243251;--accent:#6f93ff;--accent-ink:#0b1322;--mint:#3ed1a5;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+.links a:hover{color:var(--ink)}
+.btn{font:500 13px var(--mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">HM<span>.</span></a>
+    <nav class="links" aria-label="Navigation">
+      <a href="#about" data-fr="À propos" data-en="About">À propos</a>
+      <a href="#skills" data-fr="Compétences" data-en="Skills">Compétences</a>
+      <a href="#projects" data-fr="Projets" data-en="Projects">Projets</a>
+      <a href="#education" data-fr="Formation" data-en="Education">Formation</a>
+      <a href="#contact">Contact</a>
+      <button class="btn" id="lang" type="button" aria-label="Changer de langue / Switch language">EN</button>
+      <button class="btn" id="theme" type="button" aria-label="Thème / Theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center}
+.tag{font:500 13px var(--mono);color:var(--mint);margin:0 0 14px}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{max-width:56ch;color:var(--muted);font-size:18px;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{padding:11px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.cta .p{background:var(--accent);color:var(--accent-ink)}
+.cta .s{border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.cta a:hover{filter:brightness(1.08)}
+.avatar{width:220px;height:220px;border-radius:28px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.avatar::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 21px,var(--line) 21px 22px),repeating-linear-gradient(90deg,transparent 0 21px,var(--line) 21px 22px);opacity:.55}
+.avatar b{position:relative;font:800 78px var(--display);color:var(--accent);letter-spacing:-.03em}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.avatar{width:140px;height:140px;order:-1}.avatar b{font-size:50px}.hero{padding-top:40px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="tag" data-fr="// étudiante en cycle ingénieur informatique" data-en="// computer engineering student">// étudiante en cycle ingénieur informatique</p>
+      <h1>Hiba <em>Mahdaoui</em></h1>
+      <p class="lead" data-fr="Étudiante en 1ère année du cycle ingénieur informatique à l'Université Mundiapolis. Je construis des applications, de l'interface Java Swing aux modèles d'IA en Python, et j'aime comprendre comment chaque couche fonctionne." data-en="First-year computer engineering student at Mundiapolis University. I build applications, from Java Swing interfaces to Python AI models, and I like understanding how every layer works.">Étudiante en 1ère année du cycle ingénieur informatique à l'Université Mundiapolis. Je construis des applications, de l'interface Java Swing aux modèles d'IA en Python, et j'aime comprendre comment chaque couche fonctionne.</p>
+      <div class="cta">
+        <a class="p" href="#projects" data-fr="Voir mes projets" data-en="See my projects">Voir mes projets</a>
+        <a class="s" href="#contact" data-fr="Me contacter" data-en="Contact me">Me contacter</a>
+      </div>
+    </div>
+    <div class="avatar" aria-hidden="true"><b>HM</b></div>
+  </div>
+</section>
+
+<style>
+section.blk{padding:56px 0;border-top:1px solid var(--line)}
+.eyebrow{font:500 13px var(--mono);color:var(--muted);margin:0 0 8px}
+.blk h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin-bottom:24px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:36px}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.facts small{display:block;font:500 12px var(--mono);color:var(--muted)}
+@media (max-width:720px){.about{grid-template-columns:1fr}}
+</style>
+<section class="blk" id="about">
+  <div class="wrap">
+    <p class="eyebrow">01</p>
+    <h2 data-fr="À propos" data-en="About">À propos</h2>
+    <div class="about">
+      <div>
+        <p data-fr="Je suis en cycle ingénieur informatique, avec un parcours qui mélange génie logiciel, modélisation UML, développement web, programmation orientée objet, réseaux et systèmes d'exploitation Linux." data-en="I am studying computer engineering, with a curriculum that mixes software engineering, UML modeling, web development, object-oriented programming, networking and Linux operating systems.">Je suis en cycle ingénieur informatique, avec un parcours qui mélange génie logiciel, modélisation UML, développement web, programmation orientée objet, réseaux et systèmes d'exploitation Linux.</p>
+        <p data-fr="Mes projets de cours vont de l'application de bureau en Java à la prédiction médicale par apprentissage automatique. Je travaille aussi bien seule qu'en équipe, et je documente mon travail avec des diagrammes et des rapports techniques." data-en="My coursework ranges from a Java desktop application to medical prediction with machine learning. I work well alone and in a team, and I document my work with diagrams and technical reports.">Mes projets de cours vont de l'application de bureau en Java à la prédiction médicale par apprentissage automatique. Je travaille aussi bien seule qu'en équipe, et je documente mon travail avec des diagrammes et des rapports techniques.</p>
+      </div>
+      <ul class="facts">
+        <li><small data-fr="Formation" data-en="Program">Formation</small><span data-fr="Cycle ingénieur informatique, 1ère année" data-en="Computer engineering, year 1">Cycle ingénieur informatique, 1ère année</span></li>
+        <li><small data-fr="École" data-en="School">École</small>Université Mundiapolis</li>
+        <li><small data-fr="Langues" data-en="Languages">Langues</small><span data-fr="Français, English" data-en="French, English">Français, English</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:500 14px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px}
+.chip.alt i{background:var(--mint)}
+.group{margin-bottom:22px}
+.group h3{font:500 13px var(--mono);color:var(--muted);margin-bottom:10px;font-weight:500}
+</style>
+<section class="blk" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">02</p>
+    <h2 data-fr="Compétences" data-en="Skills">Compétences</h2>
+    <div class="group">
+      <h3 data-fr="Langages" data-en="Languages">Langages</h3>
+      <div class="chips"><span class="chip"><i></i>Python</span><span class="chip"><i></i>Java</span><span class="chip"><i></i>C</span><span class="chip"><i></i>C++</span><span class="chip"><i></i>PHP</span><span class="chip"><i></i>HTML</span><span class="chip"><i></i>CSS</span></div>
+    </div>
+    <div class="group">
+      <h3 data-fr="Concepts et systèmes" data-en="Concepts and systems">Concepts et systèmes</h3>
+      <div class="chips"><span class="chip alt"><i></i><span data-fr="Programmation orientée objet" data-en="Object-oriented programming">Programmation orientée objet</span></span><span class="chip alt"><i></i><span data-fr="Réseaux informatiques" data-en="Computer networks">Réseaux informatiques</span></span><span class="chip alt"><i></i>Linux</span><span class="chip alt"><i></i><span data-fr="Modélisation UML" data-en="UML modeling">Modélisation UML</span></span><span class="chip alt"><i></i>SQL</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px;transition:border-color .2s,transform .2s}
+.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
+.num{font:700 34px var(--display);color:var(--accent);opacity:.9}
+.proj h3{font-size:22px;margin-bottom:4px}
+.proj .meta{font:500 12.5px var(--mono);color:var(--muted);margin:0 0 12px}
+.proj p{margin:0 0 12px;max-width:68ch}
+.stack{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.stack li{font:500 12.5px var(--mono);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);padding:4px 10px;border-radius:6px}
+@media (max-width:560px){.proj{grid-template-columns:1fr;padding:20px}}
+</style>
+<section class="blk" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">03</p>
+    <h2 data-fr="Projets" data-en="Projects">Projets</h2>
+
+    <article class="proj">
+      <div class="num">01</div>
+      <div>
+        <h3>AI Radar</h3>
+        <p class="meta" data-fr="Plateforme web · encadré par Pr Latrache Khadija" data-en="Web platform · supervised by Pr Latrache Khadija">Plateforme web · encadré par Pr Latrache Khadija</p>
+        <p data-fr="Plateforme web pour découvrir et évaluer des outils d'intelligence artificielle. Le projet comprend la conception complète en UML (cas d'utilisation, classes, séquences) et des rapports techniques détaillés." data-en="Web platform to discover and evaluate AI tools. The project includes the full UML design (use cases, classes, sequences) and detailed technical reports.">Plateforme web pour découvrir et évaluer des outils d'intelligence artificielle. Le projet comprend la conception complète en UML (cas d'utilisation, classes, séquences) et des rapports techniques détaillés.</p>
+        <ul class="stack"><li>Web</li><li>UML</li><li data-fr="Rapports techniques" data-en="Technical reports">Rapports techniques</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="num">02</div>
+      <div>
+        <h3 data-fr="Prédiction du diabète" data-en="Diabetes prediction">Prédiction du diabète</h3>
+        <p class="meta" data-fr="Mini-projet Python et IA (CC2)" data-en="Python and AI mini-project (CC2)">Mini-projet Python et IA (CC2)</p>
+        <p data-fr="Modèle d'apprentissage automatique qui prédit le diabète à partir de données patients, développé dans un notebook, avec une interface graphique Tkinter pour saisir les valeurs et obtenir la prédiction, et une présentation PowerPoint." data-en="Machine learning model that predicts diabetes from patient data, built in a notebook, with a Tkinter graphical interface to enter values and get the prediction, plus a PowerPoint presentation.">Modèle d'apprentissage automatique qui prédit le diabète à partir de données patients, développé dans un notebook, avec une interface graphique Tkinter pour saisir les valeurs et obtenir la prédiction, et une présentation PowerPoint.</p>
+        <ul class="stack"><li>Python</li><li>Machine Learning</li><li>Tkinter</li><li>Notebook</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="num">03</div>
+      <div>
+        <h3 data-fr="Réservations d'un club sportif" data-en="Sports club reservations">Réservations d'un club sportif</h3>
+        <p class="meta" data-fr="Projet N°11 · travail en groupe de 3" data-en="Project #11 · team of 3">Projet N°11 · travail en groupe de 3</p>
+        <p data-fr="Application de bureau en Java Swing pur pour gérer les réservations d'un club : padel, tennis, natation et musculation. Conception orientée objet et interface graphique complète." data-en="Desktop application in pure Java Swing to manage club bookings: padel, tennis, swimming and weight training. Object-oriented design and a complete graphical interface.">Application de bureau en Java Swing pur pour gérer les réservations d'un club : padel, tennis, natation et musculation. Conception orientée objet et interface graphique complète.</p>
+        <ul class="stack"><li>Java</li><li>Swing</li><li data-fr="POO" data-en="OOP">POO</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="num">04</div>
+      <div>
+        <h3 data-fr="Gestion d'un club sportif (JavaFX)" data-en="Sports club management (JavaFX)">Gestion d'un club sportif (JavaFX)</h3>
+        <p class="meta" data-fr="Application de bureau · Java et JavaFX uniquement" data-en="Desktop application · Java and JavaFX only">Application de bureau · Java et JavaFX uniquement</p>
+        <p data-fr="Application de gestion d'un club sportif développée uniquement avec Java et JavaFX, sans framework externe. Interface graphique moderne et conception orientée objet." data-en="Sports club management application built with only Java and JavaFX, with no external framework. Modern graphical interface and object-oriented design.">Application de gestion d'un club sportif développée uniquement avec Java et JavaFX, sans framework externe. Interface graphique moderne et conception orientée objet.</p>
+        <ul class="stack"><li>Java</li><li>JavaFX</li><li data-fr="POO" data-en="OOP">POO</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="num">05</div>
+      <div>
+        <h3 data-fr="Gestion d'un restaurant" data-en="Restaurant management">Gestion d'un restaurant</h3>
+        <p class="meta" data-fr="Application web · React" data-en="Web application · React">Application web · React</p>
+        <p data-fr="Application web de gestion d'un restaurant développée avec React, avec une interface dynamique construite à partir de composants réutilisables." data-en="Restaurant management web application built with React, with a dynamic interface made of reusable components.">Application web de gestion d'un restaurant développée avec React, avec une interface dynamique construite à partir de composants réutilisables.</p>
+        <ul class="stack"><li>React</li><li>JavaScript</li><li>Web</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.edu{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:6px}
+.edu h3{font-size:20px}
+.edu .meta{font:500 13px var(--mono);color:var(--mint);margin:0}
+.edu p{margin:6px 0 0;color:var(--muted);max-width:70ch}
+</style>
+<section class="blk" id="education">
+  <div class="wrap">
+    <p class="eyebrow">04</p>
+    <h2 data-fr="Formation" data-en="Education">Formation</h2>
+    <div class="edu">
+      <p class="meta" data-fr="2026 à aujourd'hui" data-en="2026 to present">2026 à aujourd'hui</p>
+      <h3 data-fr="Cycle ingénieur informatique, 1ère année" data-en="Computer engineering, year 1">Cycle ingénieur informatique, 1ère année</h3>
+      <p>Université Mundiapolis</p>
+      <p data-fr="Modules : programmation Python et Java, bases de données, systèmes d'exploitation Linux, réseaux, recherche opérationnelle, UML et intelligence artificielle." data-en="Modules: Python and Java programming, databases, Linux operating systems, networking, operations research, UML and artificial intelligence.">Modules : programmation Python et Java, bases de données, systèmes d'exploitation Linux, réseaux, recherche opérationnelle, UML et intelligence artificielle.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:block;overflow-wrap:anywhere}
+.c:hover{border-color:var(--accent)}
+.c small{display:block;font:500 12px var(--mono);color:var(--muted);margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+</style>
+<section class="blk" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">05</p>
+    <h2>Contact</h2>
+    <div class="contact">
+      <a class="c" href="mailto:abihmah@gmail.com"><small>Email</small>abihmah@gmail.com</a>
+      
+      <a class="c" href="https://www.linkedin.com/in/hiba-mahdaoui-7ba15b336/"><small>LinkedIn</small>linkedin.com/in/hiba-mahdaoui-7ba15b336</a>
+      <a class="c" href="https://github.com/Hiba-Mahdaoui"><small>GitHub</small>github.com/Hiba-Mahdaoui</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Hiba Mahdaoui</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, lang='fr';
+  try{lang=localStorage.getItem('hm-lang')||'fr'}catch(e){}
+  function apply(){
+    root.lang=lang;
+    document.querySelectorAll('[data-fr]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
+    document.getElementById('lang').textContent=lang==='fr'?'EN':'FR';
+  }
+  document.getElementById('lang').addEventListener('click',function(){
+    lang=lang==='fr'?'en':'fr';
+    try{localStorage.setItem('hm-lang',lang)}catch(e){}
+    apply();
+  });
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
