@@ -64,10 +64,9 @@ a{color:var(--accent)}
 .cta .p{background:var(--accent);color:var(--accent-ink)}
 .cta .s{border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .cta a:hover{filter:brightness(1.08)}
-.avatar{width:220px;height:220px;border-radius:28px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
-.avatar::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 21px,var(--line) 21px 22px),repeating-linear-gradient(90deg,transparent 0 21px,var(--line) 21px 22px);opacity:.55}
-.avatar b{position:relative;font:800 78px var(--display);color:var(--accent);letter-spacing:-.03em}
-@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.avatar{width:140px;height:140px;order:-1}.avatar b{font-size:50px}.hero{padding-top:40px}}
+.avatar{width:220px;height:220px;border-radius:28px;border:1px solid var(--line);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.avatar{width:140px;height:140px;order:-1}.hero{padding-top:40px}}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
@@ -80,7 +79,7 @@ a{color:var(--accent)}
         <a class="s" href="#contact" data-fr="Me contacter" data-en="Contact me">Me contacter</a>
       </div>
     </div>
-    <div class="avatar" aria-hidden="true"><b>HM</b></div>
+    <div class="avatar"><img src="images/hiba.png" alt="Hiba Mahdaoui"></div>
   </div>
 </section>
 
